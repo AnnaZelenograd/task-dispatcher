@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Командный центр входящих задач</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Командный центр входящих задач</h1>
+    <p class="subtitle">24 запроса из пяти источников · подготовка к утренней планёрке</p>
+  </header>
+
+  <main class="page">
+    <!-- Верхняя панель показателей -->
+    <section class="counters" aria-label="Показатели">
+      <article class="counter">
+        <p class="counter-label">Всего запросов</p>
+        <p class="counter-value" id="counter-total">—</p>
+        <p class="counter-note">номера 01–24 сохранены</p>
+      </article>
+      <article class="counter">
+        <p class="counter-label">Высокий приоритет</p>
+        <p class="counter-value counter-high" id="counter-high">—</p>
+        <p class="counter-note">правила AGENTS.md: «срочно», «сегодня», «завтра» или блокировка</p>
+      </article>
+      <article class="counter">
+        <p class="counter-label">Проблемы данных</p>
+        <p class="counter-value counter-issues" id="counter-issues">—</p>
+        <p class="counter-note" id="counter-issues-note">—</p>
+      </article>
+      <article class="counter">
+        <p class="counter-label">Возможные группы дублей</p>
+        <p class="counter-value" id="counter-dupes">—</p>
+        <p class="counter-note">только предположения, каждое с объяснением</p>
+      </article>
+    </section>
+
+    <p class="rules-note">Граница правил — требует уточнения: <strong>№ 15, № 17</strong> (приоритет подтверждает человек)</p>
+
+    <!-- Фокус дня -->
+    <section class="panel" aria-labelledby="focus-title">
+      <h2 id="focus-title">Фокус дня</h2>
+      <h3>Сегодня</h3>
+      <div class="focus-list" id="focus-today"></div>
+      <h3>Завтра</h3>
+      <div class="focus-list" id="focus-tomorrow"></div>
+      <h3>Срочно, срок шире сегодня/завтра</h3>
+      <div class="focus-list" id="focus-urgent"></div>
+    </section>
+
+    <div class="two-col">
+      <!-- Нагрузка -->
+      <section class="panel" aria-labelledby="load-title">
+        <h2 id="load-title">Нагрузка по исполнителям</h2>
+        <div class="load-list" id="load-list"></div>
+      </section>
+
+      <!-- Возможные дубли -->
+      <section class="panel" aria-labelledby="dupes-title">
+        <h2 id="dupes-title">Возможные группы дублей</h2>
+        <p class="hint">Все группы — предположение, а не факт: показано, что похоже, почему это не точно и что уточнить у человека.</p>
+        <div class="dupes-list" id="dupes-list"></div>
+        <h3>Проверено: не дубли</h3>
+        <div class="dupes-list" id="not-dupes-list"></div>
+      </section>
+    </div>
+
+    <!-- Поиск, фильтры и список -->
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">Запросы</h2>
+      <div class="filters">
+        <div class="filter-field filter-search">
+          <label for="search">Поиск</label>
+          <input type="search" id="search" placeholder="Номер, текст, проект, ответственный" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="filter-source">Источник</label>
+          <select id="filter-source"><option value="">Все источники</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-project">Проект</label>
+          <select id="filter-project"><option value="">Все проекты</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-priority">Приоритет</label>
+          <select id="filter-priority">
+            <option value="">Любой приоритет</option>
+            <option value="high">Высокий</option>
+            <option value="medium">Средний</option>
+            <option value="low">Низкий</option>
+            <option value="clarify">Требует уточнения (№ 15, № 17)</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-status">Полнота данных</label>
+          <select id="filter-status">
+            <option value="">Любые данные</option>
+            <option value="full">Полные</option>
+            <option value="clarify">Требует уточнения</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-filters" disabled>Сбросить фильтры</button>
+      </div>
+
+      <p class="shown-count" id="shown-count" aria-live="polite">Показано 24 из 24</p>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">По вашему запросу ничего не найдено</p>
+        <p>измените условия поиска или сбросьте фильтры</p>
+        <button type="button" class="btn btn-secondary" id="empty-reset">Сбросить фильтры</button>
+      </div>
+
+      <div class="table-wrap" id="table-wrap">
+        <table class="requests-table">
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">Источник</th>
+              <th scope="col">Проект</th>
+              <th scope="col">Запрос</th>
+              <th scope="col">Срок</th>
+              <th scope="col">Ответственный</th>
+              <th scope="col">Приоритет</th>
+              <th scope="col">Данные</th>
+              <th scope="col">Дубль</th>
+            </tr>
+          </thead>
+          <tbody id="requests-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Сводка для планёрки -->
+    <section class="panel" aria-labelledby="summary-title">
+      <h2 id="summary-title">Сводка для планёрки</h2>
+      <p class="hint" id="summary-note" hidden>С учётом фильтров</p>
+      <pre class="summary-text" id="summary-text"></pre>
+      <div class="summary-actions">
+        <button type="button" class="btn btn-primary" id="copy-summary">Копировать сводку</button>
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Данные: input/requests.md (24 запроса, файл не изменяется) · приоритеты по правилам AGENTS.md · статический сайт без внешних библиотек
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
