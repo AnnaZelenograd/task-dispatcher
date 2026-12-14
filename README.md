@@ -2,6 +2,9 @@
 
 Дашборд, который превращает разрозненный поток входящих запросов из пяти каналов в единую сводку для координатора команды — с приоритетами, фокусом дня, нагрузкой исполнителей и готовым текстом для утренней планёрки.
 
+**▶ [Открыть приложение онлайн](https://annazelenograd.github.io/task-dispatcher/)**
+
+[![Live Demo](https://img.shields.io/badge/live-demo-brightgreen.svg?logo=google-chrome&logoColor=white)](https://annazelenograd.github.io/task-dispatcher/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26.svg?logo=html5&logoColor=white)](#)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6.svg?logo=css3&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?logo=javascript&logoColor=black)](#)
@@ -66,16 +69,28 @@ QA-агент проверяет приложение по чек-листу к�
 
 Проект — статический сайт без сборки и внешних зависимостей.
 
+### Вариант 1 — онлайн (рекомендуется)
+
+Откройте **https://annazelenograd.github.io/task-dispatcher/** — приложение работает как обычный сайт, ничего устанавливать не нужно.
+
+Сайт размещён на GitHub Pages: корневой `index.html` автоматически перенаправляет в `app/index.html`.
+
+### Вариант 2 — локально
+
 ```bash
 git clone https://github.com/AnnaZelenograd/task-dispatcher.git
-cd task-dispatcher/app
+cd task-dispatcher
 ```
 
-Вариант 1 — просто откройте `app/index.html` в браузере.
+**Просто откройте файл** `app/index.html` двойным кликом в Проводнике (Finder) — он откроется в браузере.
 
-Вариант 2 — локальный сервер:
+> ⚠️ Если вы открыли файл **на сайте github.com** — там всегда показывается исходный код, а не страница. Это нормально: на GitHub рендерятся только сайты, опубликованные через GitHub Pages (см. вариант 1). Чтобы посмотреть код в виде страницы, склонируйте репозиторий и откройте `app/index.html` локально.
+
+**Локальный сервер** (если нужен именно HTTP):
 
 ```bash
+cd app
+
 # Python
 python -m http.server 8000
 
@@ -92,6 +107,8 @@ task-dispatcher/
 ├── README.md                          # Описание проекта
 ├── LICENSE                            # MIT
 ├── .gitignore
+├── .nojekyll                          # GitHub Pages: отключает Jekyll
+├── index.html                         # Корневая страница: редирект в app/index.html
 ├── AGENTS.md                          # Правила проекта и критерии готовности
 ├── opencode.json                      # Разрешения AI-инструментов
 │
